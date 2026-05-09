@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AnatomyAce — Medical Student Learning Hub</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-icon">⚕</span>
+        <span>AnatomyAce</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#modules">Modules</a></li>
+        <li><a href="#systems">Body Systems</a></li>
+        <li><a href="#quiz">Quiz</a></li>
+        <li><a href="#resources">Resources</a></li>
+      </ul>
+      <a href="#modules" class="btn btn-primary">Start Learning</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">Built for Medical Students</div>
+      <h1 class="hero-title">Master Human Anatomy<br /><span class="gradient-text">One System at a Time</span></h1>
+      <p class="hero-subtitle">
+        Structured, visual, and exam-ready. Explore every body system with
+        concise notes, labelled diagrams, and interactive quizzes.
+      </p>
+      <div class="hero-actions">
+        <a href="#modules" class="btn btn-primary btn-lg">Browse Modules</a>
+        <a href="#quiz" class="btn btn-secondary btn-lg">Take a Quiz</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-number">12</span>
+          <span class="stat-label">Body Systems</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">200+</span>
+          <span class="stat-label">Structures</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">50+</span>
+          <span class="stat-label">Quiz Questions</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="anatomy-card-stack">
+        <div class="anatomy-card card-1">
+          <div class="card-system-tag">Cardiovascular</div>
+          <div class="card-title">Heart Anatomy</div>
+          <div class="card-chambers">
+            <div class="chamber left-atrium">LA</div>
+            <div class="chamber right-atrium">RA</div>
+            <div class="chamber left-ventricle">LV</div>
+            <div class="chamber right-ventricle">RV</div>
+          </div>
+        </div>
+        <div class="anatomy-card card-2">
+          <div class="card-system-tag">Skeletal</div>
+          <div class="card-title">206 Bones</div>
+          <div class="card-detail">Axial · Appendicular</div>
+        </div>
+        <div class="anatomy-card card-3">
+          <div class="card-system-tag">Nervous</div>
+          <div class="card-title">CNS &amp; PNS</div>
+          <div class="card-detail">Brain · Spinal Cord · Nerves</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BODY SYSTEMS GRID -->
+  <section class="systems" id="systems">
+    <div class="container">
+      <h2 class="section-title">Body Systems</h2>
+      <p class="section-sub">Select a system to explore its structures, functions, and clinical relevance.</p>
+      <div class="systems-grid">
+        <!-- Each card links to a future detail page -->
+        <a href="pages/cardiovascular.html" class="system-card">
+          <div class="system-icon" style="background:#fee2e2">❤️</div>
+          <h3>Cardiovascular</h3>
+          <p>Heart, arteries, veins, capillaries, and circulation pathways.</p>
+          <span class="card-tag">18 structures</span>
+        </a>
+        <a href="pages/skeletal.html" class="system-card">
+          <div class="system-icon" style="background:#fef9c3">🦴</div>
+          <h3>Skeletal</h3>
+          <p>206 bones, joints, cartilage, and the axial/appendicular skeleton.</p>
+          <span class="card-tag">30 structures</span>
+        </a>
+        <a href="pages/muscular.html" class="system-card">
+          <div class="system-icon" style="background:#dcfce7">💪</div>
+          <h3>Muscular</h3>
+          <p>Skeletal, smooth, and cardiac muscle groups and their attachments.</p>
+          <span class="card-tag">24 structures</span>
+        </a>
+        <a href="pages/nervous.html" class="system-card">
+          <div class="system-icon" style="background:#ede9fe">🧠</div>
+          <h3>Nervous</h3>
+          <p>Brain regions, cranial nerves, spinal cord tracts, and the ANS.</p>
+          <span class="card-tag">22 structures</span>
+        </a>
+        <a href="pages/respiratory.html" class="system-card">
+          <div class="system-icon" style="background:#e0f2fe">🫁</div>
+          <h3>Respiratory</h3>
+          <p>Upper/lower airways, lungs, pleura, and mechanics of breathing.</p>
+          <span class="card-tag">14 structures</span>
+        </a>
+        <a href="pages/digestive.html" class="system-card">
+          <div class="system-icon" style="background:#fdf4ff">🫀</div>
+          <h3>Digestive</h3>
+          <p>GI tract, accessory organs, peritoneum, and mesenteries.</p>
+          <span class="card-tag">20 structures</span>
+        </a>
+        <a href="pages/urinary.html" class="system-card">
+          <div class="system-icon" style="background:#ecfdf5">💧</div>
+          <h3>Urinary</h3>
+          <p>Kidneys, ureters, bladder, urethra, and renal vasculature.</p>
+          <span class="card-tag">12 structures</span>
+        </a>
+        <a href="pages/endocrine.html" class="system-card">
+          <div class="system-icon" style="background:#fff7ed">🔬</div>
+          <h3>Endocrine</h3>
+          <p>Pituitary, thyroid, adrenals, pancreas, and key hormones.</p>
+          <span class="card-tag">10 structures</span>
+        </a>
+        <a href="pages/lymphatic.html" class="system-card">
+          <div class="system-icon" style="background:#f0fdf4">🛡️</div>
+          <h3>Lymphatic &amp; Immune</h3>
+          <p>Lymph nodes, spleen, thymus, and lymphatic drainage regions.</p>
+          <span class="card-tag">16 structures</span>
+        </a>
+        <a href="pages/reproductive.html" class="system-card">
+          <div class="system-icon" style="background:#fdf2f8">🧬</div>
+          <h3>Reproductive</h3>
+          <p>Male and female reproductive organs, hormonal axes, and embryology.</p>
+          <span class="card-tag">18 structures</span>
+        </a>
+        <a href="pages/integumentary.html" class="system-card">
+          <div class="system-icon" style="background:#fefce8">🩹</div>
+          <h3>Integumentary</h3>
+          <p>Skin layers, appendages, innervation, and vascularisation.</p>
+          <span class="card-tag">8 structures</span>
+        </a>
+        <a href="pages/sensory.html" class="system-card">
+          <div class="system-icon" style="background:#f0f9ff">👁️</div>
+          <h3>Special Senses</h3>
+          <p>Eye, ear, nasal cavity, tongue, and associated cranial nerves.</p>
+          <span class="card-tag">15 structures</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED MODULE SECTION -->
+  <section class="modules" id="modules">
+    <div class="container">
+      <h2 class="section-title">Featured Modules</h2>
+      <p class="section-sub">Start with the most-tested topics in anatomy exams.</p>
+      <div class="modules-list">
+
+        <div class="module-item">
+          <div class="module-meta">
+            <span class="module-tag tag-cardio">Cardiovascular</span>
+            <span class="module-level">Beginner</span>
+          </div>
+          <h3 class="module-title">The Cardiac Cycle &amp; Chambers</h3>
+          <p class="module-desc">Four chambers, valves, papillary muscles, and conduction pathway from SA to AV node.</p>
+          <div class="module-footer">
+            <span>⏱ 20 min</span>
+            <a href="pages/cardiovascular.html" class="btn btn-sm">Open Module →</a>
+          </div>
+        </div>
+
+        <div class="module-item">
+          <div class="module-meta">
+            <span class="module-tag tag-neuro">Nervous</span>
+            <span class="module-level">Intermediate</span>
+          </div>
+          <h3 class="module-title">12 Cranial Nerves — Origin &amp; Function</h3>
+          <p class="module-desc">Origin, foramen of exit, modality, and a reliable mnemonic to remember all twelve.</p>
+          <div class="module-footer">
+            <span>⏱ 30 min</span>
+            <a href="pages/nervous.html" class="btn btn-sm">Open Module →</a>
+          </div>
+        </div>
+
+        <div class="module-item">
+          <div class="module-meta">
+            <span class="module-tag tag-skeletal">Skeletal</span>
+            <span class="module-level">Beginner</span>
+          </div>
+          <h3 class="module-title">Axial vs Appendicular Skeleton</h3>
+          <p class="module-desc">Skull, vertebral column, ribs, sternum, pectoral and pelvic girdles covered systematically.</p>
+          <div class="module-footer">
+            <span>⏱ 25 min</span>
+            <a href="pages/skeletal.html" class="btn btn-sm">Open Module →</a>
+          </div>
+        </div>
+
+        <div class="module-item">
+          <div class="module-meta">
+            <span class="module-tag tag-resp">Respiratory</span>
+            <span class="module-level">Beginner</span>
+          </div>
+          <h3 class="module-title">Lungs, Lobes &amp; Pleura</h3>
+          <p class="module-desc">Lobar anatomy, bronchopulmonary segments, pleural reflections, and surface markings.</p>
+          <div class="module-footer">
+            <span>⏱ 20 min</span>
+            <a href="pages/respiratory.html" class="btn btn-sm">Open Module →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ TEASER -->
+  <section class="quiz-section" id="quiz">
+    <div class="container quiz-inner">
+      <div class="quiz-text">
+        <h2>Test Your Knowledge</h2>
+        <p>Rapid-fire multiple-choice questions, spaced to reinforce memory before your anatomy practicals and USMLE Step 1.</p>
+        <a href="pages/quiz.html" class="btn btn-white btn-lg">Launch Quiz →</a>
+      </div>
+      <div class="quiz-preview">
+        <div class="question-card">
+          <p class="q-label">Sample Question</p>
+          <p class="q-text">Which valve separates the left atrium from the left ventricle?</p>
+          <div class="q-options">
+            <button class="q-opt">Aortic valve</button>
+            <button class="q-opt q-correct">Mitral (bicuspid) valve</button>
+            <button class="q-opt">Pulmonary valve</button>
+            <button class="q-opt">Tricuspid valve</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESOURCES -->
+  <section class="resources" id="resources">
+    <div class="container">
+      <h2 class="section-title">Quick Reference Cards</h2>
+      <p class="section-sub">Printable cheat-sheets for high-yield exam topics.</p>
+      <div class="ref-grid">
+        <div class="ref-card">
+          <h4>Cranial Nerves Mnemonic</h4>
+          <p class="mnemonic">"Oh, Oh, Oh, To Touch And Feel Very Green Vegetables, Ah Heaven!"</p>
+          <p class="mnemonic-detail">I–XII: Olfactory, Optic, Oculomotor, Trochlear, Trigeminal, Abducens, Facial, Vestibulocochlear, Glossopharyngeal, Vagus, Accessory, Hypoglossal</p>
+        </div>
+        <div class="ref-card">
+          <h4>Heart Valve Auscultation Sites</h4>
+          <ul class="ref-list">
+            <li><strong>Aortic</strong> — 2nd ICS, right sternal border</li>
+            <li><strong>Pulmonary</strong> — 2nd ICS, left sternal border</li>
+            <li><strong>Tricuspid</strong> — 4th ICS, left sternal border</li>
+            <li><strong>Mitral</strong> — 5th ICS, midclavicular line</li>
+          </ul>
+        </div>
+        <div class="ref-card">
+          <h4>Vertebral Levels — High Yield</h4>
+          <ul class="ref-list">
+            <li><strong>C3–C5</strong> — phrenic nerve (diaphragm)</li>
+            <li><strong>T4</strong> — sternal angle, carina</li>
+            <li><strong>T10</strong> — oesophageal hiatus</li>
+            <li><strong>L1–L2</strong> — spinal cord ends (conus)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-icon">⚕</span>
+        <span class="footer-name">AnatomyAce</span>
+        <p>Built for preclinical medical students. Content is educational and should not replace clinical training.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Systems</h4>
+        <ul>
+          <li><a href="pages/cardiovascular.html">Cardiovascular</a></li>
+          <li><a href="pages/nervous.html">Nervous</a></li>
+          <li><a href="pages/skeletal.html">Skeletal</a></li>
+          <li><a href="pages/respiratory.html">Respiratory</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="#modules">Modules</a></li>
+          <li><a href="pages/quiz.html">Quiz</a></li>
+          <li><a href="#resources">Quick Reference</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 AnatomyAce. Educational use only.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

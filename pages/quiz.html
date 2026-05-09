@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz — AnatomyAce</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .quiz-page { max-width: 680px; margin: 0 auto; padding: 48px 24px; }
+    .quiz-header { margin-bottom: 32px; }
+    .quiz-header h1 { font-size: 2rem; font-weight: 800; }
+    .quiz-header p { color: var(--text-muted); margin-top: 6px; }
+    .progress-bar { background: var(--border); border-radius: 999px; height: 6px; margin: 20px 0; }
+    .progress-fill { background: linear-gradient(90deg, var(--brand), var(--accent)); height: 100%; border-radius: 999px; transition: width .4s; }
+    .q-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; margin-bottom: 20px; }
+    .q-number { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); margin-bottom: 10px; }
+    .q-question { font-size: 1.1rem; font-weight: 600; margin-bottom: 20px; line-height: 1.4; }
+    .q-answers { display: flex; flex-direction: column; gap: 10px; }
+    .q-answer {
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      text-align: left;
+      transition: all .15s;
+    }
+    .q-answer:hover { border-color: var(--brand); background: var(--brand-light); }
+    .q-answer.correct { border-color: #16a34a; background: #dcfce7; color: #15803d; }
+    .q-answer.wrong { border-color: #dc2626; background: #fee2e2; color: #b91c1c; }
+    .q-answer.disabled { pointer-events: none; }
+    .feedback { margin-top: 16px; padding: 12px 16px; border-radius: var(--radius-sm); font-size: 0.88rem; display: none; }
+    .feedback.show { display: block; }
+    .feedback.correct { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+    .feedback.wrong { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+    .quiz-controls { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; }
+    .score-display { font-weight: 700; color: var(--brand); }
+    #result-screen { text-align: center; padding: 48px; }
+    #result-screen h2 { font-size: 2.5rem; font-weight: 800; margin-bottom: 8px; }
+    #result-screen .score-big { font-size: 4rem; font-weight: 900; color: var(--brand); }
+    #result-screen p { color: var(--text-muted); margin: 12px 0 28px; }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="../index.html" class="nav-logo">
+        <span class="logo-icon">⚕</span>
+        <span>AnatomyAce</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="../index.html#modules">Modules</a></li>
+        <li><a href="../index.html#systems">Body Systems</a></li>
+        <li><a href="quiz.html" class="active">Quiz</a></li>
+        <li><a href="../index.html#resources">Resources</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="quiz-page">
+    <div class="quiz-header">
+      <div class="breadcrumb" style="font-size:.82rem;color:var(--text-muted);margin-bottom:8px;">
+        <a href="../index.html" style="color:var(--brand)">Home</a> › Quiz
+      </div>
+      <h1>Anatomy Quiz</h1>
+      <p>10 questions covering cardiovascular, nervous, and skeletal systems.</p>
+    </div>
+
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress" style="width:10%"></div>
+    </div>
+
+    <div id="quiz-container"></div>
+
+    <div class="quiz-controls">
+      <span class="score-display" id="score-label">Score: 0 / 0</span>
+      <button class="btn btn-primary" id="next-btn" style="display:none">Next →</button>
+    </div>
+
+    <div id="result-screen" style="display:none">
+      <h2>Quiz Complete!</h2>
+      <div class="score-big" id="final-score"></div>
+      <p id="result-message"></p>
+      <button class="btn btn-primary btn-lg" onclick="restartQuiz()">Try Again</button>
+      <a href="../index.html#systems" class="btn btn-secondary btn-lg" style="margin-left:12px">Explore Systems</a>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        q: "Which valve separates the left atrium from the left ventricle?",
+        options: ["Aortic valve", "Mitral (bicuspid) valve", "Pulmonary valve", "Tricuspid valve"],
+        answer: 1,
+        explanation: "The mitral (bicuspid) valve has two leaflets and controls flow from the left atrium to the left ventricle."
+      },
+      {
+        q: "The 'natural pacemaker' of the heart is located in which structure?",
+        options: ["AV node", "Bundle of His", "SA node", "Purkinje fibres"],
+        answer: 2,
+        explanation: "The sinoatrial (SA) node fires spontaneously at 60–100 bpm and is the primary pacemaker of the heart."
+      },
+      {
+        q: "How many cranial nerves are there?",
+        options: ["8", "10", "12", "14"],
+        answer: 2,
+        explanation: "There are 12 pairs of cranial nerves (CN I–XII), emerging from the brain and brainstem."
+      },
+      {
+        q: "The conus medullaris (tip of the spinal cord) typically ends at which vertebral level?",
+        options: ["T12", "L1–L2", "L4–L5", "S1"],
+        answer: 1,
+        explanation: "In adults, the spinal cord ends as the conus medullaris at L1–L2. Below this, nerve roots form the cauda equina."
+      },
+      {
+        q: "Which artery is known as the 'artery of sudden death' due to its critical territory?",
+        options: ["Right Coronary Artery", "Left Circumflex", "Left Anterior Descending", "Posterior Descending Artery"],
+        answer: 2,
+        explanation: "The LAD supplies the anterior LV, interventricular septum, and apex — occlusion causes large anterior MIs and is often fatal."
+      },
+      {
+        q: "How many bones are in the adult human body?",
+        options: ["180", "196", "206", "212"],
+        answer: 2,
+        explanation: "The adult human skeleton contains 206 bones. Infants have more (~270), which fuse during development."
+      },
+      {
+        q: "The carina (bifurcation of the trachea) lies at the level of:",
+        options: ["T2", "T4", "T6", "T8"],
+        answer: 1,
+        explanation: "The trachea bifurcates into left and right main bronchi at the carina, at the level of the sternal angle (T4)."
+      },
+      {
+        q: "Which cranial nerve is responsible for the gag reflex (afferent limb)?",
+        options: ["CN VII", "CN IX", "CN X", "CN XII"],
+        answer: 1,
+        explanation: "CN IX (Glossopharyngeal) carries the afferent limb of the gag reflex from the posterior pharynx; CN X (Vagus) carries the efferent."
+      },
+      {
+        q: "The phrenic nerve arises from which cervical spinal levels?",
+        options: ["C1–C3", "C3–C5", "C5–C7", "C6–C8"],
+        answer: 1,
+        explanation: "C3, C4, C5 keep the diaphragm alive! The phrenic nerve (C3–C5) is the sole motor supply to the diaphragm."
+      },
+      {
+        q: "Which structure connects the middle ear to the nasopharynx, allowing pressure equalisation?",
+        options: ["External auditory canal", "Eustachian (pharyngotympanic) tube", "Round window", "Oval window"],
+        answer: 1,
+        explanation: "The Eustachian (pharyngotympanic) tube connects the tympanic cavity to the nasopharynx, equalising pressure during swallowing and yawning."
+      }
+    ];
+
+    let current = 0, score = 0, answered = false;
+
+    function render() {
+      const container = document.getElementById('quiz-container');
+      const q = questions[current];
+      container.innerHTML = `
+        <div class="q-card">
+          <div class="q-number">Question ${current + 1} of ${questions.length}</div>
+          <div class="q-question">${q.q}</div>
+          <div class="q-answers">
+            ${q.options.map((opt, i) => `<button class="q-answer" onclick="select(${i})">${opt}</button>`).join('')}
+          </div>
+          <div class="feedback" id="feedback"></div>
+        </div>
+      `;
+      document.getElementById('progress').style.width = `${((current) / questions.length) * 100 + 10}%`;
+      document.getElementById('next-btn').style.display = 'none';
+      answered = false;
+    }
+
+    function select(idx) {
+      if (answered) return;
+      answered = true;
+      const q = questions[current];
+      const buttons = document.querySelectorAll('.q-answer');
+      buttons.forEach(b => b.classList.add('disabled'));
+      buttons[idx].classList.add(idx === q.answer ? 'correct' : 'wrong');
+      buttons[q.answer].classList.add('correct');
+      const fb = document.getElementById('feedback');
+      if (idx === q.answer) {
+        score++;
+        fb.textContent = '✓ Correct! ' + q.explanation;
+        fb.className = 'feedback correct show';
+      } else {
+        fb.textContent = '✗ ' + q.explanation;
+        fb.className = 'feedback wrong show';
+      }
+      document.getElementById('score-label').textContent = `Score: ${score} / ${current + 1}`;
+      document.getElementById('next-btn').style.display = 'inline-flex';
+    }
+
+    document.getElementById('next-btn').addEventListener('click', () => {
+      current++;
+      if (current < questions.length) {
+        render();
+      } else {
+        showResult();
+      }
+    });
+
+    function showResult() {
+      document.getElementById('quiz-container').style.display = 'none';
+      document.querySelector('.quiz-controls').style.display = 'none';
+      const rs = document.getElementById('result-screen');
+      rs.style.display = 'block';
+      document.getElementById('final-score').textContent = `${score}/${questions.length}`;
+      document.getElementById('progress').style.width = '100%';
+      const pct = (score / questions.length) * 100;
+      let msg = pct >= 80 ? '🏆 Excellent! You have a strong grasp of anatomy.' :
+                pct >= 60 ? '📚 Good effort! Review the modules you missed.' :
+                            '💡 Keep studying — revisit the system modules below.';
+      document.getElementById('result-message').textContent = msg;
+      document.getElementById('score-label').textContent = `Final Score: ${score} / ${questions.length}`;
+    }
+
+    function restartQuiz() {
+      current = 0; score = 0; answered = false;
+      document.getElementById('quiz-container').style.display = 'block';
+      document.querySelector('.quiz-controls').style.display = 'flex';
+      document.getElementById('result-screen').style.display = 'none';
+      document.getElementById('score-label').textContent = 'Score: 0 / 0';
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
